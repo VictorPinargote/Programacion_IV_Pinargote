@@ -17,5 +17,5 @@ val contactosDeMuestra = listOf(
     Contacto(5, "Sofía Torres",  "sofia@ejemplo.com",  "+593 99 999 0000"),
     Contacto(6, "Pedro Mora",    "pedro@ejemplo.com",  "+593 98 111 2222"),
     Contacto(7, "Elena Vega",    "elena@ejemplo.com",  "+593 98 333 4444", favorito = true),
-    Contacto(8, "Diego Paz",     "diego@ejemplo.com",  "+593 98 555 6666"),
+    Contacto(8, "Hugo Salas",    "hugo@ejemplo.com",   "+593 98 555 6666"),
 )
