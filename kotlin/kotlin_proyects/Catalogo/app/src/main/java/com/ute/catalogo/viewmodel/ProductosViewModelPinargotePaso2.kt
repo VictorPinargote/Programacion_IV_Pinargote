@@ -10,12 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-// sealed class en el mismo archivo del ViewModel — alternativa: archivo propio
-sealed class UiState<out T> {
-    object Loading                        : UiState<Nothing>()
-    data class Success<T>(val data: T)    : UiState<T>()
-    data class Error(val message: String) : UiState<Nothing>()
-}
+
 
 class ProductosViewModelHigueraPaso2 : ViewModel() {
 

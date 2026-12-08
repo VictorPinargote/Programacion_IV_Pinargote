@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
                 // Paso01_ViewModelScreen()
                 // Paso02_UiStateScreen()
                 Paso03_NavigationScreen()
-                // Paso04_DetalleScreen()  ← solo para preview, la nav lo llama
+                // Paso04_DetalleScreen() // solo para preview, la nav lo llama
                 // Paso05_RetrofitScreen()
                 // Paso06_CompletoScreen()   // ← paso activo
             }

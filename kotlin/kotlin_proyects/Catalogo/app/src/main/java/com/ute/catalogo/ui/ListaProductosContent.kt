@@ -77,5 +77,5 @@ fun ListaProductosContent(
 @Preview(showBackground = true)
 @Composable
 fun ListaProductosContent_Preview() {
-    MaterialTheme { Paso03_NavigationHigueraScreen() }
+    MaterialTheme { ListaProductosContent(uiState = UiState.Loading, busqueda = "", onBusqueda = {}, onRecargar = {}, onVerDetalle = {}) }
 }

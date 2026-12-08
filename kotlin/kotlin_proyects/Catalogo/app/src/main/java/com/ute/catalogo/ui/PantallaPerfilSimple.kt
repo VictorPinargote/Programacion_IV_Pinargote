@@ -40,5 +40,5 @@ fun PantallaPerfilSimple() {
 @Preview(showBackground = true)
 @Composable
 fun PantallaPerfilSimple_Preview() {
-    MaterialTheme { Paso03_NavigationHigueraScreen() }
+    MaterialTheme { PantallaPerfilSimple() }
 }

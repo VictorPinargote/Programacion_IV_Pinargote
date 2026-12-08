@@ -16,7 +16,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.*
 import androidx.navigation.compose.*
-import com.ute.catalogo.viewmodel.ProductosViewModelPinargote
+import com.ute.catalogo.viewmodel.ProductosViewModelHigueraPaso2
 
 
 // ── Definición de rutas ──────────────────────────────────────────────────────
@@ -123,7 +123,7 @@ fun Paso03_NavigationScreen() {
             composable(Ruta.Lista.path) {
                 // El ViewModel se comparte si se instancia con viewModel()
                 // desde el mismo scope — aquí lo pasamos como parámetro
-                val vm: ProductosViewModelPinargote = viewModel()
+                val vm: ProductosViewModelHigueraPaso2 = viewModel()
                 val uiState  by vm.uiState.collectAsStateWithLifecycle()
                 val busqueda by vm.busqueda.collectAsStateWithLifecycle()
 
@@ -145,13 +145,9 @@ fun Paso03_NavigationScreen() {
                 arguments = listOf(
                     navArgument("id") { type = NavType.IntType }
                 )
-            ) { backStackEntry ->
-                // Extraemos el argumento del back stack
-                val id = backStackEntry.arguments?.getInt("id") ?: return@composable
-                DetalleProductoSimple(
-                    productoId = id,
-                    onVolver   = { navController.popBackStack() }
-                )
+            ) {
+                // Navigation pasa el SavedStateHandle automáticamente al DetalleViewModel
+                PantallaDetalle(onVolver = { navController.popBackStack() })
             }
 
             // ── Ruta: perfil ───────────────────────────────────────────────
@@ -162,19 +158,7 @@ fun Paso03_NavigationScreen() {
     }
 }
 
-@Composable
-private fun PantallaPerfilSimple() {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(Icons.Default.AccountCircle, null, Modifier.size(80.dp),
-                tint = MaterialTheme.colorScheme.primary)
-            Text("Mi Perfil", style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Bold)
-            Text("Usuario de ejemplo", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-    }
-}
+
 
 @Preview(showBackground = true)
 @Composable

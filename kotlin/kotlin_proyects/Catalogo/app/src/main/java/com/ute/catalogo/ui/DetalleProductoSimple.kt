@@ -42,5 +42,5 @@ fun DetalleProductoSimple(productoId: Int, onVolver: () -> Unit) {
 @Preview(showBackground = true)
 @Composable
 fun DetalleProductoSimple_Preview() {
-    MaterialTheme { Paso03_NavigationHigueraScreen() }
+    MaterialTheme { DetalleProductoSimple(productoId = 1, onVolver = {}) }
 }

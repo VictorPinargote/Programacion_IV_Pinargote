@@ -14,11 +14,11 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ute.catalogo.viewmodel.ProductosViewModelPinargote
+import com.ute.catalogo.viewmodel.ProductosViewModelHigueraPaso2
 import com.ute.catalogo.viewmodel.UiState
 
 @Composable
-fun Paso02_UiStateScreen(vm: ProductosViewModelPinargote = viewModel()) {
+fun Paso02_UiStateScreen(vm: ProductosViewModelHigueraPaso2 = viewModel()) {
     val uiState  by vm.uiState.collectAsStateWithLifecycle()
     val busqueda by vm.busqueda.collectAsStateWithLifecycle()
 
@@ -131,7 +131,7 @@ fun Paso02_UiStateScreen(vm: ProductosViewModelPinargote = viewModel()) {
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(estado.data, key = { it.id }) { producto ->
-                        TarjetaProductoSimplePinargote(producto = producto)
+                        TarjetaProductoSimpleHiguera(producto = producto)
                     }
                 }
             }

@@ -81,7 +81,7 @@ fun PantallaCategoria(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     items(productosFiltrados, key = { it.id }) { producto ->
-                        TarjetaProductoSimplePinargote(
+                        TarjetaProductoSimpleHiguera(
                             producto = producto,
                             onClick = { onVerDetalle(producto.id) }
                         )
