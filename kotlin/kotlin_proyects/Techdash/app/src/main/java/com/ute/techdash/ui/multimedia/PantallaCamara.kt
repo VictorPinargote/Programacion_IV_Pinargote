@@ -105,11 +105,11 @@ fun PantallaCamara(
                         lifecycleOwner, selectorCamara, preview, imageCapture
                     )
                 } else {
-                    Log.e("TechDash", "Cámara no disponible en este dispositivo")
+                    Log.e("Techdash", "Cámara no disponible en este dispositivo")
                     if (usarCamaraFrontal) usarCamaraFrontal = false
                 }
             } catch (e: Exception) {
-                Log.e("TechDash", "Error al iniciar cámara", e)
+                Log.e("Techdash", "Error al iniciar cámara", e)
             }
         }, ContextCompat.getMainExecutor(context))
     }
@@ -136,7 +136,7 @@ fun PantallaCamara(
                 }
                 override fun onError(exc: ImageCaptureException) {
                     tomandoFoto = false
-                    Log.e("TechDash", "Error al guardar foto", exc)
+                    Log.e("Techdash", "Error al guardar foto", exc)
                 }
             }
         )

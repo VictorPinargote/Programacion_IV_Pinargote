@@ -12,7 +12,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.ute.techdash.ui.theme.TechdashTheme
 
-class MainActivity : ComponentActivity() {
+// Página 16 — Checkpoint 1: ciclo de vida completo con Log.
+// Abre Logcat (Alt+6) y filtra por el tag CicloVida.
+class MainActivityCicloVida : ComponentActivity() {
 
     private val TAG = "CicloVida"
 

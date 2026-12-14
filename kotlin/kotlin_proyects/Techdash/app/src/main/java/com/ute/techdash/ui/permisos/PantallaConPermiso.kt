@@ -97,7 +97,7 @@ fun PantallaConPermiso() {
                 text  = {
                     Text(
                         "La cámara es necesaria para tomar fotos. " +
-                                "Por favor, concede el permiso en los ajustes de la app."
+                        "Por favor, concede el permiso en los ajustes de la app."
                     )
                 },
                 confirmButton = {

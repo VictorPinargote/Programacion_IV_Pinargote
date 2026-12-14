@@ -33,6 +33,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 
+// Página 16 — Ejemplo educativo: solicitar múltiples permisos.
+// La pantalla completa y lista para usar es PantallaPermisos.
 @Composable
 fun SolicitarPermisosMultiples() {
     val context = LocalContext.current
@@ -48,7 +50,7 @@ fun SolicitarPermisosMultiples() {
         mutableStateOf(
             permisos.associateWith { permiso ->
                 ContextCompat.checkSelfPermission(context, permiso) ==
-                        PackageManager.PERMISSION_GRANTED
+                    PackageManager.PERMISSION_GRANTED
             }
         )
     }
@@ -79,10 +81,10 @@ fun SolicitarPermisosMultiples() {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = if (concedido) Icons.Default.CheckCircle
-                        else Icons.Default.Cancel,
+                                      else Icons.Default.Cancel,
                         contentDescription = null,
                         tint = if (concedido) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.error,
+                               else MaterialTheme.colorScheme.error,
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(Modifier.width(8.dp))
@@ -92,7 +94,7 @@ fun SolicitarPermisosMultiples() {
                     if (concedido) "Concedido" else "Denegado",
                     style = MaterialTheme.typography.bodySmall,
                     color = if (concedido) MaterialTheme.colorScheme.primary
-                    else MaterialTheme.colorScheme.error
+                            else MaterialTheme.colorScheme.error
                 )
             }
             HorizontalDivider()
