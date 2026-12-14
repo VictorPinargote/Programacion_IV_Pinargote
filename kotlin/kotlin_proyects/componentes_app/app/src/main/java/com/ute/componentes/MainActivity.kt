@@ -17,6 +17,10 @@ class MainActivity : ComponentActivity() {
                 //EjercicioBasicoTextFieldConteo()
                 //ConteoConBoton()
                 //EjercicioDescuentoCompra()
+                // EjercicioBasicoTextFieldFizzBuzz()
+                // EjercicioBasicoCardScreen()
+                // EjercicioBasicoNavigationBar()
+                // EjercicioBasicoDialog()
                 // ◀ CAMBIA AQUÍ para probar cada paso:
                 // Paso01_TextFieldScreen()
                 // Paso02_CardScreen()
