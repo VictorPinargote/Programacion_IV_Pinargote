@@ -1,4 +1,4 @@
-package com.ute.componentes.ui.components.theme
+package com.ute.componentes.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
