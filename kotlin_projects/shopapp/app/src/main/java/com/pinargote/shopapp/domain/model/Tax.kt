@@ -5,3 +5,6 @@ package com.pinargote.shopapp.domain.model
  * sin impuesto. Para productos se usa siempre el priceWithTax del servidor.
  */
 const val TAX_RATE = 0.15
+
+/** IVA redondeado a centavos, para que la lista y el detalle muestren el mismo total. */
+fun taxOf(subtotal: Double): Double = Math.round(subtotal * TAX_RATE * 100) / 100.0

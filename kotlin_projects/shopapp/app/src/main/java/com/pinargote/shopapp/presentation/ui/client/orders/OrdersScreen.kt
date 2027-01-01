@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.pinargote.shopapp.domain.model.Order
 import com.pinargote.shopapp.domain.model.OrderStatus
-import com.pinargote.shopapp.domain.model.TAX_RATE
+import com.pinargote.shopapp.domain.model.taxOf
 import com.pinargote.shopapp.presentation.components.ErrorScreen
 import com.pinargote.shopapp.presentation.components.LoadingScreen
 import com.pinargote.shopapp.presentation.components.StatusBadge
@@ -184,7 +184,7 @@ private fun OrderCard(order: Order, onClick: () -> Unit) {
                 )
                 // El total del backend no incluye IVA; se suma igual que en el detalle.
                 Text(
-                    text = formatPrice(order.total * (1 + TAX_RATE)),
+                    text = formatPrice(order.total + taxOf(order.total)),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = Accent,

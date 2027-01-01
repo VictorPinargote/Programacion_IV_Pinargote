@@ -20,6 +20,7 @@ import com.pinargote.shopapp.domain.model.Order
 import com.pinargote.shopapp.domain.model.OrderItem
 import com.pinargote.shopapp.domain.model.OrderStatus
 import com.pinargote.shopapp.domain.model.TAX_RATE
+import com.pinargote.shopapp.domain.model.taxOf
 import com.pinargote.shopapp.presentation.components.ErrorScreen
 import com.pinargote.shopapp.presentation.components.LoadingScreen
 import com.pinargote.shopapp.presentation.components.StatusBadge
@@ -90,7 +91,7 @@ fun OrderDetailScreen(
 private fun OrderDetailContent(order: Order) {
     // El backend guarda el total sin IVA, así que el impuesto se suma encima.
     val subtotal = order.total
-    val tax = subtotal * TAX_RATE
+    val tax = taxOf(subtotal)
 
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
