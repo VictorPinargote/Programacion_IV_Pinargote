@@ -23,6 +23,9 @@ import androidx.navigation.navArgument
 import com.pinargote.shopapp.presentation.components.LoadingScreen
 import com.pinargote.shopapp.presentation.ui.auth.LoginScreen
 import com.pinargote.shopapp.presentation.ui.auth.RegisterScreen
+import com.pinargote.shopapp.presentation.ui.client.orders.OrderDetailScreen
+import com.pinargote.shopapp.presentation.ui.client.orders.OrdersScreen
+import com.pinargote.shopapp.presentation.ui.client.profile.ProfileScreen
 import com.pinargote.shopapp.presentation.ui.uipublic.catalog.CatalogScreen
 import com.pinargote.shopapp.presentation.ui.uipublic.cart.CartBottomSheet
 import com.pinargote.shopapp.presentation.ui.uipublic.home.HomeScreen
@@ -194,21 +197,36 @@ private fun NavGraphContent(
                 )
             }
 
-            // ── PEDIDOS ────────────────────────────
+            // ── PEDIDOS (requiere sesión) ──────────
             composable(Screen.Orders.route) {
-                ScreenWithLogout(
-                    title = "Mis pedidos — M6",
-                    onLogout = { authViewModel.logout() },
-                )
+                if (!isAuthenticated) {
+                    LaunchedEffect(Unit) {
+                        navController.navigate(Screen.Login.route) { popUpTo(Screen.Home.route) }
+                    }
+                } else {
+                    OrdersScreen(
+                        onOrderClick = { id -> navController.navigate(Screen.OrderDetail().createRoute(id)) },
+                    )
+                }
             }
 
-            // ── PERFIL ─────────────────────────────
+            // ── DETALLE PEDIDO ─────────────────────
+            composable(
+                route = Screen.OrderDetail().route,
+                arguments = listOf(navArgument("id") { type = NavType.IntType }),
+            ) { entry ->
+                val id = entry.arguments?.getInt("id") ?: return@composable
+                OrderDetailScreen(orderId = id, onBack = { navController.popBackStack() })
+            }
+
+            // ── PERFIL (requiere sesión) ───────────
             composable(Screen.Profile.route) {
-                ScreenWithLogout(
-                    title = "Mi perfil — M6",
-                    onLogout = { authViewModel.logout() },
-                ) {
-                    LoadingScreen("Mi perfil — M6")
+                if (!isAuthenticated) {
+                    LaunchedEffect(Unit) {
+                        navController.navigate(Screen.Login.route) { popUpTo(Screen.Home.route) }
+                    }
+                } else {
+                    ProfileScreen(authViewModel = authViewModel)
                 }
             }
 
