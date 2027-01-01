@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -22,7 +24,9 @@ import com.pinargote.shopapp.presentation.components.LoadingScreen
 import com.pinargote.shopapp.presentation.ui.auth.LoginScreen
 import com.pinargote.shopapp.presentation.ui.auth.RegisterScreen
 import com.pinargote.shopapp.presentation.ui.uipublic.catalog.CatalogScreen
+import com.pinargote.shopapp.presentation.ui.uipublic.cart.CartBottomSheet
 import com.pinargote.shopapp.presentation.ui.uipublic.home.HomeScreen
+import com.pinargote.shopapp.presentation.ui.uipublic.product.ProductDetailScreen
 import com.pinargote.shopapp.presentation.viewmodel.AuthViewModel
 import com.pinargote.shopapp.presentation.viewmodel.CartViewModel
 import com.pinargote.shopapp.theme.Surface
@@ -57,6 +61,10 @@ private fun NavGraphContent(
     val isStaff by authViewModel.isStaff.collectAsState()
     val cartCount by cartViewModel.totalItems.collectAsState()
 
+    var showCart by remember { mutableStateOf(false) }
+    var confirmedOrderId by remember { mutableStateOf<Int?>(null) }
+    val snackbarHostState = remember { SnackbarHostState() }
+
     // startDestination se fija UNA SOLA VEZ según el estado inicial de la sesión.
     // Si cambiara dinámicamente, NavHost recrearía el grafo y causaría el parpadeo.
     val startDestination = remember {
@@ -71,9 +79,17 @@ private fun NavGraphContent(
     // dentro de un efecto, nunca en el cuerpo de un composable.
     LaunchedEffect(isAuthenticated) {
         if (!isAuthenticated) {
+            showCart = false
             navController.navigate(Screen.Login.route) {
                 popUpTo(0) { inclusive = true }
             }
+        }
+    }
+
+    LaunchedEffect(confirmedOrderId) {
+        confirmedOrderId?.let {
+            snackbarHostState.showSnackbar("Pedido #$it confirmado")
+            confirmedOrderId = null
         }
     }
 
@@ -89,16 +105,32 @@ private fun NavGraphContent(
 
     Scaffold(
         containerColor = Surface,
+        snackbarHost = { SnackbarHost(snackbarHostState) },
         bottomBar = {
             if (showBottomBar) {
                 BottomNavBar(
                     navController = navController,
                     cartCount = cartCount,
-                    onCartClick = { navController.navigate(Screen.Cart.route) },
+                    onCartClick = { showCart = true },
                 )
             }
         },
     ) { innerPadding ->
+        if (showCart) {
+            CartBottomSheet(
+                cartViewModel = cartViewModel,
+                isAuthenticated = isAuthenticated,
+                onDismiss = { showCart = false },
+                onLoginRequired = {
+                    showCart = false
+                    navController.navigate(Screen.Login.route)
+                },
+                onOrderSuccess = { orderId ->
+                    confirmedOrderId = orderId
+                    showCart = false
+                },
+            )
+        }
 
         NavHost(
             navController = navController,
@@ -153,15 +185,12 @@ private fun NavGraphContent(
             composable(
                 route = "product/{id}",
                 arguments = listOf(navArgument("id") { type = NavType.IntType }),
-            ) {
-                LoadingScreen("Detalle de producto — M5")
-            }
-
-            // ── CARRITO ────────────────────────────
-            composable(Screen.Cart.route) {
-                ScreenWithLogout(
-                    title = "Carrito — M5",
-                    onLogout = { authViewModel.logout() },
+            ) { entry ->
+                val id = entry.arguments?.getInt("id") ?: return@composable
+                ProductDetailScreen(
+                    productId = id,
+                    onBack = { navController.popBackStack() },
+                    cartViewModel = cartViewModel,
                 )
             }
 
