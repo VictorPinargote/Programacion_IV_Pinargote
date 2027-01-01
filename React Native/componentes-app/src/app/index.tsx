@@ -1,11 +1,11 @@
 // app/index.tsx
 import { StyleSheet, Text, View } from 'react-native'
-import { Paso1_mp } from './paso1_mp_varas_hernan'
-import { Paso2_mp } from './paso2_mp_varas_hernan'
-import Paso3_mp from './paso3_mp_varas_hernan'
-import { Paso4_mp } from './paso4_mp_varas_hernan'
-import { Paso5_mp } from './paso5_mp_varas_hernan'
-import { Paso6_mp } from './paso6_mp_varas_hernan'
+import { Paso1_mp } from './paso1_MP'
+import { Paso2_mp } from './paso2_MP'
+import Paso3_mp from './paso3_MP'
+import { Paso4_mp } from './paso4_MP'
+import { Paso5_mp } from './paso5_MP'
+import { Paso6_mp } from './paso6_MP'
 
 // ┌──────────────────────────────────────────────────────────────────┐
 // │  Cambia este número y guarda (Ctrl+S) para navegar entre pasos. │

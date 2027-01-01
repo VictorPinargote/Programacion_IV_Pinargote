@@ -5,7 +5,7 @@ import { Paso3 } from '@/components/paso3'
 import { Paso4 } from '@/components/paso4'
 import { Paso5 } from '@/components/paso5'
 import { Paso6 } from '@/components/paso6'
-import { Paso6_mp } from '@/components/paso6_mp_varas_hernan'
+import { Paso6_mp } from '@/components/paso6_MP'
 import { StyleSheet, Text, View } from 'react-native'
 
 // ┌──────────────────────────────────────────────────────────────────┐

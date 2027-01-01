@@ -1,9 +1,9 @@
 import { useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { Card, FilaInfo } from './paso2_mp_varas_hernan'
-import { BadgeEstado } from './paso3_mp_varas_hernan'
-import { ModalConfirm } from './paso5_mp_varas_hernan'
+import { Card, FilaInfo } from './paso2_MP'
+import { BadgeEstado } from './paso3_MP'
+import { ModalConfirm } from './paso5_MP'
 
 // ─── Paso 6 — Pantalla completa de detalle ───────────────────────────
 
