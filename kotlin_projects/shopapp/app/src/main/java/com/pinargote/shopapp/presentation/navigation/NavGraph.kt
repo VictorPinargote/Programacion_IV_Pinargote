@@ -1,26 +1,24 @@
 package com.pinargote.shopapp.presentation.navigation
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import com.pinargote.shopapp.presentation.components.LoadingScreen
+import com.pinargote.shopapp.presentation.ui.admin.AdminScaffold
+import com.pinargote.shopapp.presentation.ui.admin.dashboard.DashboardScreen
 import com.pinargote.shopapp.presentation.ui.auth.LoginScreen
 import com.pinargote.shopapp.presentation.ui.auth.RegisterScreen
 import com.pinargote.shopapp.presentation.ui.client.orders.OrderDetailScreen
@@ -33,6 +31,7 @@ import com.pinargote.shopapp.presentation.ui.uipublic.product.ProductDetailScree
 import com.pinargote.shopapp.presentation.viewmodel.AuthViewModel
 import com.pinargote.shopapp.presentation.viewmodel.CartViewModel
 import com.pinargote.shopapp.theme.Surface
+import com.pinargote.shopapp.theme.TextSecondary
 
 @Composable
 fun NavGraph(
@@ -138,7 +137,7 @@ private fun NavGraphContent(
         NavHost(
             navController = navController,
             startDestination = startDestination,
-            modifier = Modifier.padding(innerPadding),
+            modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
         ) {
 
             // ── LOGIN ───────────────────────────────
@@ -230,44 +229,65 @@ private fun NavGraphContent(
                 }
             }
 
-            // ── ADMIN ──────────────────────────────
+            // ── ADMIN (solo staff) ─────────────────
             composable(Screen.AdminDashboard.route) {
-                ScreenWithLogout(
-                    title = "Admin Dashboard — M7",
-                    onLogout = { authViewModel.logout() },
-                )
+                AdminPage(navController, authViewModel, Screen.AdminDashboard.route, "Dashboard") {
+                    DashboardScreen(onNavigate = { route -> navController.navigate(route) { launchSingleTop = true } })
+                }
+            }
+
+            // Secciones que se implementan en los módulos siguientes
+            listOf(
+                Screen.AdminCategories.route to "Categorías",
+                Screen.AdminProducts.route to "Productos",
+                Screen.AdminOrders.route to "Pedidos",
+                Screen.AdminUsers.route to "Usuarios",
+            ).forEach { (route, title) ->
+                composable(route) {
+                    AdminPage(navController, authViewModel, route, title) {
+                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Text("$title: próximo módulo", color = TextSecondary)
+                        }
+                    }
+                }
             }
         }
     }
 }
 
+/**
+ * Envoltorio común de las pantallas de administración: comprueba que el usuario
+ * sea staff y, si lo es, dibuja el menú lateral con el contenido de la sección.
+ */
 @Composable
-fun ScreenWithLogout(
+private fun AdminPage(
+    navController: NavHostController,
+    authViewModel: AuthViewModel,
+    route: String,
     title: String,
-    onLogout: () -> Unit,
-    content: @Composable () -> Unit = {},
+    content: @Composable () -> Unit,
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
+    val isStaff by authViewModel.isStaff.collectAsState()
+    val user by authViewModel.currentUser.collectAsState()
 
-        content()
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleMedium,
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-
-        Button(onClick = onLogout) {
-            Text("Cerrar sesión")
+    if (!isStaff) {
+        LaunchedEffect(Unit) {
+            // Al cerrar sesión, NavGraphContent ya redirige a Login.
+            if (authViewModel.isAuthenticated.value) {
+                navController.navigate(Screen.Home.route) { popUpTo(0) }
+            }
         }
+        return
+    }
+
+    AdminScaffold(
+        currentRoute = route,
+        user = user,
+        title = title,
+        onNavClick = { destination -> navController.navigate(destination) { launchSingleTop = true } },
+        onStoreClick = { navController.navigate(Screen.Home.route) },
+        onLogout = { authViewModel.logout() },
+    ) { padding ->
+        Box(Modifier.padding(padding)) { content() }
     }
 }
