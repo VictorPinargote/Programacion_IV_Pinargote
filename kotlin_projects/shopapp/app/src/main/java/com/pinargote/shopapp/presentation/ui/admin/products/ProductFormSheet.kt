@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import java.util.Locale
 import com.pinargote.shopapp.domain.model.Category
 import com.pinargote.shopapp.domain.model.Product
 import com.pinargote.shopapp.domain.model.ProductPayload
@@ -25,12 +26,13 @@ fun ProductFormSheet(
     formState: ProductFormState,
     onSave: (ProductPayload) -> Unit,
     onDismiss: () -> Unit,
+    onImageUpdated: () -> Unit = {},
 ) {
     val isEdit = initial != null
 
     var name by remember { mutableStateOf(initial?.name ?: "") }
     var description by remember { mutableStateOf(initial?.description ?: "") }
-    var price by remember { mutableStateOf(if (initial != null) "%.2f".format(initial.price) else "") }
+    var price by remember { mutableStateOf(if (initial != null) "%.2f".format(Locale.US, initial.price) else "") }
     var stock by remember { mutableStateOf(initial?.stock?.toString() ?: "") }
     var isActive by remember { mutableStateOf(initial?.isActive ?: true) }
     var selectedCat by remember { mutableStateOf(initial?.categoryId) }
@@ -85,6 +87,17 @@ fun ProductFormSheet(
                         modifier = Modifier.padding(12.dp),
                     )
                 }
+            }
+
+            // La foto solo se gestiona al editar: hace falta un producto ya guardado.
+            if (initial != null) {
+                ProductImageSection(
+                    productId = initial.id,
+                    currentImageUrl = initial.imageUrl,
+                    isStaff = true,
+                    onImageUpdated = onImageUpdated,
+                    modifier = Modifier.fillMaxWidth().height(200.dp),
+                )
             }
 
             // Nombre
