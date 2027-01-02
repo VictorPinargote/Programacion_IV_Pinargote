@@ -20,6 +20,8 @@ import com.pinargote.shopapp.presentation.components.LoadingScreen
 import com.pinargote.shopapp.presentation.ui.admin.AdminScaffold
 import com.pinargote.shopapp.presentation.ui.admin.categories.CategoriesAdminScreen
 import com.pinargote.shopapp.presentation.ui.admin.products.ProductsAdminScreen
+import com.pinargote.shopapp.presentation.ui.admin.orders.OrderAdminDetailScreen
+import com.pinargote.shopapp.presentation.ui.admin.orders.OrdersAdminScreen
 import com.pinargote.shopapp.presentation.ui.admin.dashboard.DashboardScreen
 import com.pinargote.shopapp.presentation.ui.auth.LoginScreen
 import com.pinargote.shopapp.presentation.ui.auth.RegisterScreen
@@ -32,6 +34,7 @@ import com.pinargote.shopapp.presentation.ui.uipublic.home.HomeScreen
 import com.pinargote.shopapp.presentation.ui.uipublic.product.ProductDetailScreen
 import com.pinargote.shopapp.presentation.viewmodel.AuthViewModel
 import com.pinargote.shopapp.presentation.viewmodel.CartViewModel
+import com.pinargote.shopapp.presentation.viewmodel.OrdersAdminViewModel
 import com.pinargote.shopapp.theme.Surface
 import com.pinargote.shopapp.theme.TextSecondary
 
@@ -250,9 +253,33 @@ private fun NavGraphContent(
                 }
             }
 
+            composable(Screen.AdminOrders.route) {
+                AdminPage(navController, authViewModel, Screen.AdminOrders.route, "Pedidos") {
+                    OrdersAdminScreen(
+                        onOrderDetail = { id -> navController.navigate(Screen.AdminOrderDetail().createRoute(id)) },
+                    )
+                }
+            }
+
+            composable(
+                route = Screen.AdminOrderDetail().route,
+                arguments = listOf(navArgument("id") { type = NavType.IntType }),
+            ) { entry ->
+                val id = entry.arguments?.getInt("id") ?: return@composable
+                // Se comparte el ViewModel de la lista para que el cambio de estado se vea al volver.
+                val listEntry = remember(entry) { navController.getBackStackEntry(Screen.AdminOrders.route) }
+                val ordersViewModel: OrdersAdminViewModel = hiltViewModel(listEntry)
+                AdminPage(navController, authViewModel, Screen.AdminOrders.route, "Pedido #$id") {
+                    OrderAdminDetailScreen(
+                        orderId = id,
+                        onBack = { navController.popBackStack() },
+                        onStatusChange = ordersViewModel::changeStatus,
+                    )
+                }
+            }
+
             // Secciones que se implementan en los módulos siguientes
             listOf(
-                Screen.AdminOrders.route to "Pedidos",
                 Screen.AdminUsers.route to "Usuarios",
             ).forEach { (route, title) ->
                 composable(route) {
