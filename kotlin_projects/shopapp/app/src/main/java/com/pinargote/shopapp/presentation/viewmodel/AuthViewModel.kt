@@ -48,8 +48,8 @@ class AuthViewModel @Inject constructor(
         viewModelScope.launch {
             tokenDataStore.isLoggedIn.collect { loggedIn ->
                 if (!loggedIn && _currentUser.value != null) {
-                    _currentUser.value = null
                     _uiState.value = AuthUiState.Error("Tu sesión expiró. Inicia sesión de nuevo.")
+                    _currentUser.value = null
                 }
             }
         }
@@ -108,11 +108,10 @@ class AuthViewModel @Inject constructor(
 
     // ── Logout ────────────────────────────────────────────────
     fun logout() {
-        viewModelScope.launch {
-            _currentUser.value = null
-            authRepository.logout()
-            _uiState.value = AuthUiState.Idle
-        }
+        // Primero se limpia el estado: si quedara en Success, Login volvería a entrar solo.
+        _uiState.value = AuthUiState.Idle
+        _currentUser.value = null
+        viewModelScope.launch { authRepository.logout() }
     }
 
     fun clearError() {
