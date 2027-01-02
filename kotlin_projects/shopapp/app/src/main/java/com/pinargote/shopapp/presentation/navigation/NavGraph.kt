@@ -2,14 +2,11 @@ package com.pinargote.shopapp.presentation.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
@@ -22,6 +19,7 @@ import com.pinargote.shopapp.presentation.ui.admin.categories.CategoriesAdminScr
 import com.pinargote.shopapp.presentation.ui.admin.products.ProductsAdminScreen
 import com.pinargote.shopapp.presentation.ui.admin.orders.OrderAdminDetailScreen
 import com.pinargote.shopapp.presentation.ui.admin.orders.OrdersAdminScreen
+import com.pinargote.shopapp.presentation.ui.admin.users.UsersAdminScreen
 import com.pinargote.shopapp.presentation.ui.admin.dashboard.DashboardScreen
 import com.pinargote.shopapp.presentation.ui.auth.LoginScreen
 import com.pinargote.shopapp.presentation.ui.auth.RegisterScreen
@@ -36,7 +34,6 @@ import com.pinargote.shopapp.presentation.viewmodel.AuthViewModel
 import com.pinargote.shopapp.presentation.viewmodel.CartViewModel
 import com.pinargote.shopapp.presentation.viewmodel.OrdersAdminViewModel
 import com.pinargote.shopapp.theme.Surface
-import com.pinargote.shopapp.theme.TextSecondary
 
 @Composable
 fun NavGraph(
@@ -278,16 +275,9 @@ private fun NavGraphContent(
                 }
             }
 
-            // Secciones que se implementan en los módulos siguientes
-            listOf(
-                Screen.AdminUsers.route to "Usuarios",
-            ).forEach { (route, title) ->
-                composable(route) {
-                    AdminPage(navController, authViewModel, route, title) {
-                        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                            Text("$title: próximo módulo", color = TextSecondary)
-                        }
-                    }
+            composable(Screen.AdminUsers.route) {
+                AdminPage(navController, authViewModel, Screen.AdminUsers.route, "Usuarios") {
+                    UsersAdminScreen()
                 }
             }
         }
