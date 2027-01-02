@@ -1,5 +1,6 @@
 package com.pinargote.shopapp.data.remote.api
 
+import okhttp3.MultipartBody
 import com.pinargote.shopapp.data.remote.dto.*
 import retrofit2.Response
 import retrofit2.http.*
@@ -36,4 +37,9 @@ interface UserApi {
 
     @GET("users/stats/")
     suspend fun getStats(): Response<UserStatsDto>
+
+    /** Reemplaza el avatar del usuario autenticado. */
+    @Multipart
+    @PATCH("users/profile/")
+    suspend fun uploadAvatar(@Part avatar: MultipartBody.Part): Response<UserDto>
 }
