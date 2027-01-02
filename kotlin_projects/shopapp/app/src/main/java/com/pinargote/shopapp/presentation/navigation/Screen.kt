@@ -25,5 +25,8 @@ sealed class Screen(val route: String) {
     data object AdminCategories : Screen("admin/categories")
     data object AdminProducts : Screen("admin/products")
     data object AdminOrders : Screen("admin/orders")
+    data class AdminOrderDetail(val id: Int = 0) : Screen("admin/orders/{id}") {
+        fun createRoute(id: Int) = "admin/orders/$id"
+    }
     data object AdminUsers : Screen("admin/users")
 }
