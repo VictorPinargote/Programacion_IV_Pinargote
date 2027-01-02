@@ -39,6 +39,20 @@ class AuthViewModel @Inject constructor(
 
     init {
         restoreSession()
+        observeExpiredSession()
+    }
+
+    // Si el token ya no se puede renovar, el interceptor borra la sesión guardada:
+    // aquí se refleja en la interfaz para volver al login.
+    private fun observeExpiredSession() {
+        viewModelScope.launch {
+            tokenDataStore.isLoggedIn.collect { loggedIn ->
+                if (!loggedIn && _currentUser.value != null) {
+                    _currentUser.value = null
+                    _uiState.value = AuthUiState.Error("Tu sesión expiró. Inicia sesión de nuevo.")
+                }
+            }
+        }
     }
 
     // Restaurar sesión desde DataStore al arrancar la app
@@ -95,8 +109,8 @@ class AuthViewModel @Inject constructor(
     // ── Logout ────────────────────────────────────────────────
     fun logout() {
         viewModelScope.launch {
-            authRepository.logout()
             _currentUser.value = null
+            authRepository.logout()
             _uiState.value = AuthUiState.Idle
         }
     }
