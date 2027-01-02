@@ -39,3 +39,18 @@ data class TokenRefreshResponseDto(
     // canjeas. Lo dejamos nullable solo por defensa ante un backend distinto.
     val refresh: String?,
 )
+
+data class PasswordResetRequestDto(
+    val email: String,
+)
+
+data class PasswordResetConfirmDto(
+    val uid: String,
+    val token: String,
+    @SerializedName("new_password") val newPassword: String,
+    @SerializedName("new_password2") val newPassword2: String,
+)
+
+data class MessageDto(
+    val detail: String?,
+)

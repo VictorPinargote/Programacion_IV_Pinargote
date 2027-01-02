@@ -1,5 +1,7 @@
 package com.pinargote.shopapp.data.repository
 
+import com.pinargote.shopapp.data.remote.dto.PasswordResetConfirmDto
+import com.pinargote.shopapp.data.remote.dto.PasswordResetRequestDto
 import com.pinargote.shopapp.data.local.TokenDataStore
 import com.pinargote.shopapp.data.remote.api.AuthApi
 import com.pinargote.shopapp.data.remote.dto.*
@@ -58,5 +60,20 @@ class AuthRepositoryImpl @Inject constructor(
     override suspend fun isLoggedIn(): Boolean =
         !tokenDataStore.getAccessToken().isNullOrBlank()
 
-    // Extrae el mensaje de error legible del JSON de ShopAPI
+    override suspend fun requestReset(email: String): Result<Unit> = runCatching {
+        val response = api.requestPasswordReset(PasswordResetRequestDto(email))
+        if (!response.isSuccessful) throw parseApiError(response.code(), response.errorBody())
+    }
+
+    override suspend fun confirmReset(
+        uid: String,
+        token: String,
+        newPassword: String,
+        newPassword2: String,
+    ): Result<Unit> = runCatching {
+        val response = api.confirmPasswordReset(
+            PasswordResetConfirmDto(uid, token, newPassword, newPassword2),
+        )
+        if (!response.isSuccessful) throw parseApiError(response.code(), response.errorBody())
+    }
 }

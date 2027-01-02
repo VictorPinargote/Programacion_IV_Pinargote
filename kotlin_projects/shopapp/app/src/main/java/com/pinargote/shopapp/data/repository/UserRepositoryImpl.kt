@@ -1,5 +1,7 @@
 package com.pinargote.shopapp.data.repository
 
+import com.pinargote.shopapp.data.remote.dto.SendNotificationDto
+import com.pinargote.shopapp.domain.model.NotificationResult
 import dagger.hilt.android.qualifiers.ApplicationContext
 import android.content.Context
 import android.net.Uri
@@ -85,6 +87,18 @@ class UserRepositoryImpl @Inject constructor(
         val response = api.uploadAvatar(uri.toMultipart(context, fieldName = "avatar"))
         if (response.isSuccessful) {
             response.body()?.toDomain()?.avatarUrl ?: error("El servidor no devolvió una URL de avatar")
+        } else throw parseApiError(response.code(), response.errorBody())
+    }
+
+    override suspend fun sendNotification(
+        subject: String,
+        message: String,
+        userId: Int?,
+    ): Result<NotificationResult> = runCatching {
+        val response = api.sendNotification(SendNotificationDto(subject, message, userId))
+        if (response.isSuccessful) {
+            val dto = response.body()!!
+            NotificationResult(dto.detail, dto.sent, dto.failed)
         } else throw parseApiError(response.code(), response.errorBody())
     }
 }
