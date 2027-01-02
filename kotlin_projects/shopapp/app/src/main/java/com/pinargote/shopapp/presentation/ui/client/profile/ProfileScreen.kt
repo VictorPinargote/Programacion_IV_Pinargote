@@ -7,6 +7,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
+import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,6 +24,7 @@ import com.pinargote.shopapp.theme.*
 @Composable
 fun ProfileScreen(
     authViewModel: AuthViewModel,
+    onSendNotification: () -> Unit,
     profileViewModel: ProfileViewModel = hiltViewModel(),
 ) {
     val user by authViewModel.currentUser.collectAsState()
@@ -68,6 +70,19 @@ fun ProfileScreen(
             }
         }
         Spacer(Modifier.height(24.dp))
+
+        if (user?.isStaff == true) {
+            Button(
+                onClick = onSendNotification,
+                modifier = Modifier.fillMaxWidth().height(52.dp),
+                shape = MaterialTheme.shapes.medium,
+            ) {
+                Icon(Icons.AutoMirrored.Filled.Send, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text("Enviar notificación")
+            }
+            Spacer(Modifier.height(12.dp))
+        }
 
         OutlinedButton(
             onClick = { showConfirm = true },
