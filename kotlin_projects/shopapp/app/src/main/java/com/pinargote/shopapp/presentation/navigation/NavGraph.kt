@@ -18,6 +18,7 @@ import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import com.pinargote.shopapp.presentation.components.LoadingScreen
 import com.pinargote.shopapp.presentation.ui.admin.AdminScaffold
+import com.pinargote.shopapp.presentation.ui.admin.categories.CategoriesAdminScreen
 import com.pinargote.shopapp.presentation.ui.admin.dashboard.DashboardScreen
 import com.pinargote.shopapp.presentation.ui.auth.LoginScreen
 import com.pinargote.shopapp.presentation.ui.auth.RegisterScreen
@@ -236,9 +237,14 @@ private fun NavGraphContent(
                 }
             }
 
+            composable(Screen.AdminCategories.route) {
+                AdminPage(navController, authViewModel, Screen.AdminCategories.route, "Categorías") {
+                    CategoriesAdminScreen()
+                }
+            }
+
             // Secciones que se implementan en los módulos siguientes
             listOf(
-                Screen.AdminCategories.route to "Categorías",
                 Screen.AdminProducts.route to "Productos",
                 Screen.AdminOrders.route to "Pedidos",
                 Screen.AdminUsers.route to "Usuarios",
