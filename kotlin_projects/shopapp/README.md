@@ -19,7 +19,7 @@ Tutorial de referencia: https://francisco-higuera.site/tutorials/shop-app-kotlin
 
 Requisitos: Android Studio, JDK 21 y un emulador o teléfono con Android 8.0 (API 26) o superior.
 
-1. Clonar el repositorio y abrir la carpeta en Android Studio.
+1. Clonar el repositorio y abrir la carpeta `kotlin_projects/shopapp` en Android Studio.
 2. En Settings > Build Tools > Gradle, elegir JDK 21 como Gradle JDK.
 3. En `local.properties` (no se sube a Git) indicar la dirección de la API, terminada en `/api/`:
 
