@@ -47,7 +47,9 @@ class CartViewModel @Inject constructor(
 
     // ── CRUD del carrito ──────────────────────────────────────
 
+    // La cantidad nunca supera el stock disponible del producto.
     fun addItem(product: Product, quantity: Int = 1) {
+        if (product.stock <= 0 || quantity <= 0) return
         _items.update { list ->
             val existing = list.find { it.product.id == product.id }
             if (existing != null) {
@@ -57,7 +59,7 @@ class CartViewModel @Inject constructor(
                     else it
                 }
             } else {
-                list + CartItem(product, quantity)
+                list + CartItem(product, minOf(quantity, product.stock))
             }
         }
     }
@@ -65,7 +67,7 @@ class CartViewModel @Inject constructor(
     fun updateQuantity(productId: Int, quantity: Int) {
         if (quantity <= 0) removeItem(productId)
         else _items.update { list ->
-            list.map { if (it.product.id == productId) it.copy(quantity = quantity) else it }
+            list.map { if (it.product.id == productId) it.copy(quantity = minOf(quantity, it.product.stock)) else it }
         }
     }
 
