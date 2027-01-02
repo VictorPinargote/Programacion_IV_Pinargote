@@ -1,7 +1,7 @@
 # ShopApp
 
-**Estudiante:** Victor Joel Pinargote Alvarez
-**Asignatura:** Programación IV
+- **Estudiante:** Victor Joel Pinargote Alvarez
+- **Asignatura:** Programación IV
 
 Aplicación móvil de tienda para Android que consume la API ShopAPI. Los clientes ven el catálogo, arman su carrito, confirman pedidos y consultan su historial. El personal (staff) administra categorías, productos, pedidos y usuarios desde un panel propio. Usa un tema claro en todas las pantallas.
 
