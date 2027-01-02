@@ -42,4 +42,8 @@ interface UserApi {
     @Multipart
     @PATCH("users/profile/")
     suspend fun uploadAvatar(@Part avatar: MultipartBody.Part): Response<UserDto>
+
+    /** Envía un correo a un usuario o a todos los activos (solo staff). */
+    @POST("emails/send/")
+    suspend fun sendNotification(@Body body: SendNotificationDto): Response<NotificationResultDto>
 }

@@ -1,5 +1,8 @@
 package com.pinargote.shopapp.presentation.navigation
 
+import com.pinargote.shopapp.presentation.ui.admin.users.SendNotificationScreen
+import com.pinargote.shopapp.presentation.ui.auth.ResetPasswordConfirmScreen
+import com.pinargote.shopapp.presentation.ui.auth.ForgotPasswordScreen
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
@@ -152,6 +155,7 @@ private fun NavGraphContent(
                         }
                     },
                     onNavigateToRegister = { navController.navigate(Screen.Register.route) },
+                    onForgotPassword = { navController.navigate(Screen.ForgotPassword.route) },
                     viewModel = authViewModel,
                 )
             }
@@ -167,6 +171,25 @@ private fun NavGraphContent(
                     },
                     onNavigateToLogin = { navController.popBackStack() },
                     viewModel = authViewModel,
+                )
+            }
+
+            // ── RECUPERAR CONTRASEÑA ───────────────
+            composable(Screen.ForgotPassword.route) {
+                ForgotPasswordScreen(
+                    onBack = { navController.popBackStack() },
+                    onGoToConfirm = { navController.navigate(Screen.ResetPasswordConfirm.route) },
+                )
+            }
+
+            composable(Screen.ResetPasswordConfirm.route) {
+                ResetPasswordConfirmScreen(
+                    onBack = { navController.popBackStack() },
+                    onResetSuccess = {
+                        navController.navigate(Screen.Login.route) {
+                            popUpTo(Screen.Login.route) { inclusive = true }
+                        }
+                    },
                 )
             }
 
@@ -227,7 +250,19 @@ private fun NavGraphContent(
                         navController.navigate(Screen.Login.route) { popUpTo(Screen.Home.route) }
                     }
                 } else {
-                    ProfileScreen(authViewModel = authViewModel)
+                    ProfileScreen(
+                        authViewModel = authViewModel,
+                        onSendNotification = { navController.navigate(Screen.SendNotification.route) },
+                    )
+                }
+            }
+
+            // ── NOTIFICACIONES (solo staff) ────────
+            composable(Screen.SendNotification.route) {
+                if (!isStaff) {
+                    LaunchedEffect(Unit) { navController.popBackStack() }
+                } else {
+                    SendNotificationScreen(onBack = { navController.popBackStack() })
                 }
             }
 

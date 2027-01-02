@@ -64,3 +64,16 @@ fun UserPayload.toRequest() = UserRequestDto(
     isActive = isActive,
     password = password,
 )
+
+// userId nulo: envío a todos los usuarios activos que no son staff
+data class SendNotificationDto(
+    val subject: String,
+    val message: String,
+    @SerializedName("user_id") val userId: Int? = null,
+)
+
+data class NotificationResultDto(
+    val detail: String,
+    val sent: Int,
+    val failed: Int,
+)

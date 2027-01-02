@@ -1,5 +1,6 @@
 package com.pinargote.shopapp.domain.repository
 
+import com.pinargote.shopapp.domain.model.NotificationResult
 import android.net.Uri
 import com.pinargote.shopapp.domain.model.User
 import com.pinargote.shopapp.domain.model.UserPayload
@@ -23,4 +24,11 @@ interface UserRepository {
 
     /** Sube el avatar y devuelve su URL absoluta. */
     suspend fun uploadAvatar(uri: Uri): Result<String>
+
+    /** Envía un correo; sin userId llega a todos los usuarios activos que no son staff. */
+    suspend fun sendNotification(
+        subject: String,
+        message: String,
+        userId: Int? = null,
+    ): Result<NotificationResult>
 }
