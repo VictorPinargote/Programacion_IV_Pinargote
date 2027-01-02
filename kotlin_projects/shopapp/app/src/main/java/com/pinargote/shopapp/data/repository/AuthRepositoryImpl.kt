@@ -51,7 +51,8 @@ class AuthRepositoryImpl @Inject constructor(
         if (refresh != null) {
             runCatching { api.logout(LogoutRequest(refresh)) }
         }
-        tokenDataStore.clearSession()
+        // Con red lenta el usuario pudo entrar de nuevo: esa sesión nueva no se borra.
+        if (tokenDataStore.getRefreshToken() == refresh) tokenDataStore.clearSession()
     }
 
     override suspend fun getStoredUser(): TokenDataStore.UserSnapshot? =
