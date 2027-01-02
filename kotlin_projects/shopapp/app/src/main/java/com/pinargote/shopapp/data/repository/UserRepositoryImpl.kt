@@ -1,5 +1,8 @@
 package com.pinargote.shopapp.data.repository
 
+import dagger.hilt.android.qualifiers.ApplicationContext
+import android.content.Context
+import android.net.Uri
 import com.pinargote.shopapp.data.remote.api.UserApi
 import com.pinargote.shopapp.data.remote.dto.UserRequestDto
 import com.pinargote.shopapp.data.remote.dto.toDomain
@@ -14,6 +17,7 @@ import com.pinargote.shopapp.data.remote.parseApiError
 @Singleton
 class UserRepositoryImpl @Inject constructor(
     private val api: UserApi,
+    @ApplicationContext private val context: Context,
 ) : UserRepository {
 
     override suspend fun getUsers(
@@ -68,6 +72,19 @@ class UserRepositoryImpl @Inject constructor(
                 "inactive" to s.inactive,
                 "staff" to s.staff,
             )
+        } else throw parseApiError(response.code(), response.errorBody())
+    }
+
+    override suspend fun getProfile(): Result<User> = runCatching {
+        val response = api.getProfile()
+        if (response.isSuccessful) response.body()!!.toDomain()
+        else throw parseApiError(response.code(), response.errorBody())
+    }
+
+    override suspend fun uploadAvatar(uri: Uri): Result<String> = runCatching {
+        val response = api.uploadAvatar(uri.toMultipart(context, fieldName = "avatar"))
+        if (response.isSuccessful) {
+            response.body()?.toDomain()?.avatarUrl ?: error("El servidor no devolvió una URL de avatar")
         } else throw parseApiError(response.code(), response.errorBody())
     }
 }

@@ -1,5 +1,6 @@
 package com.pinargote.shopapp.data.remote.dto
 
+import com.pinargote.shopapp.data.remote.resolveMediaUrl
 import com.google.gson.annotations.SerializedName
 import com.pinargote.shopapp.domain.model.User
 import com.pinargote.shopapp.domain.model.UserPayload
@@ -14,6 +15,7 @@ data class UserDto(
     @SerializedName("is_active") val isActive: Boolean,
     @SerializedName("date_joined") val dateJoined: String,
     @SerializedName("num_orders") val numOrders: Int,
+    @SerializedName("avatar_url") val avatarUrl: String? = null,
 )
 
 data class UserRequestDto(
@@ -50,6 +52,7 @@ fun UserDto.toDomain() = User(
     isActive = isActive,
     dateJoined = dateJoined,
     numOrders = numOrders,
+    avatarUrl = resolveMediaUrl(avatarUrl),
 )
 
 fun UserPayload.toRequest() = UserRequestDto(

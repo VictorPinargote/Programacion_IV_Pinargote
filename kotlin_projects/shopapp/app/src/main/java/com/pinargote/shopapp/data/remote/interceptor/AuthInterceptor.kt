@@ -21,6 +21,21 @@ class AuthInterceptor @Inject constructor(
         // Solo reintentar una vez
         if (response.request.header("X-Retry") != null) return null
 
+        // Si varias peticiones reciben 401 a la vez, solo la primera renueva el token:
+        // el refresh se invalida al usarse y un segundo intento cerraría la sesión.
+        return synchronized(this) { renewAndRetry(response) }
+    }
+
+    private fun renewAndRetry(response: Response): Request? {
+        val current = runBlocking { tokenDataStore.getAccessToken() }
+        val used = response.request.header("Authorization")?.removePrefix("Bearer ")
+        if (current != null && used != null && current != used) {
+            return response.request.newBuilder()
+                .header("Authorization", "Bearer $current")
+                .header("X-Retry", "true")
+                .build()
+        }
+
         val refresh = runBlocking { tokenDataStore.getRefreshToken() }
             ?: return null
 

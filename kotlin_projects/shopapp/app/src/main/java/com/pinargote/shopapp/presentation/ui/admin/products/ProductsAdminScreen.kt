@@ -192,6 +192,7 @@ fun ProductsAdminScreen(
                 if (editTarget != null) viewModel.updateProduct(editTarget!!.id, payload)
                 else viewModel.createProduct(payload)
             },
+            onImageUpdated = viewModel::load,
             onDismiss = {
                 showForm = false
                 editTarget = null

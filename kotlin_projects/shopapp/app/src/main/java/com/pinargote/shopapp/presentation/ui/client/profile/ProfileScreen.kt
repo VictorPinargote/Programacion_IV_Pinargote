@@ -4,7 +4,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
@@ -14,14 +13,25 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.pinargote.shopapp.presentation.components.StudentBanner
 import com.pinargote.shopapp.presentation.viewmodel.AuthViewModel
+import com.pinargote.shopapp.presentation.viewmodel.ProfileViewModel
 import com.pinargote.shopapp.theme.*
 
 /** Al cerrar sesión, NavGraph detecta el cambio y vuelve a Login. */
 @Composable
-fun ProfileScreen(authViewModel: AuthViewModel) {
+fun ProfileScreen(
+    authViewModel: AuthViewModel,
+    profileViewModel: ProfileViewModel = hiltViewModel(),
+) {
     val user by authViewModel.currentUser.collectAsState()
+    val profileState by profileViewModel.state.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    LaunchedEffect(Unit) {
+        profileViewModel.snackbar.collect { snackbarHostState.showSnackbar(it) }
+    }
     var showConfirm by remember { mutableStateOf(false) }
 
     Column(
@@ -34,13 +44,12 @@ fun ProfileScreen(authViewModel: AuthViewModel) {
     ) {
         StudentBanner()
         Spacer(Modifier.height(24.dp))
-        Box(Modifier.size(80.dp).background(Accent, CircleShape), Alignment.Center) {
-            Text(
-                text = user?.username?.take(1)?.uppercase() ?: "?",
-                style = MaterialTheme.typography.displayLarge,
-                color = OnAccent,
-            )
-        }
+        AvatarSection(
+            avatarUrl = profileState.avatarUrl,
+            username = user?.username ?: "?",
+            isUploading = profileState.isUploading,
+            onImageSelected = profileViewModel::uploadAvatar,
+        )
         Spacer(Modifier.height(16.dp))
         Text(user?.username ?: "—", style = MaterialTheme.typography.headlineMedium, color = TextPrimary)
         Text(user?.email ?: "—", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
@@ -71,6 +80,7 @@ fun ProfileScreen(authViewModel: AuthViewModel) {
             Spacer(Modifier.width(8.dp))
             Text("Cerrar sesión")
         }
+        SnackbarHost(snackbarHostState)
     }
 
     if (showConfirm) {

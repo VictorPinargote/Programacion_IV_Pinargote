@@ -1,5 +1,8 @@
 package com.pinargote.shopapp.data.repository
 
+import dagger.hilt.android.qualifiers.ApplicationContext
+import android.content.Context
+import android.net.Uri
 import com.pinargote.shopapp.data.remote.api.ProductApi
 import com.pinargote.shopapp.data.remote.dto.RestockRequestDto
 import com.pinargote.shopapp.data.remote.dto.toDomain
@@ -15,6 +18,7 @@ import com.pinargote.shopapp.data.remote.parseApiError
 @Singleton
 class ProductRepositoryImpl @Inject constructor(
     private val api: ProductApi,
+    @ApplicationContext private val context: Context,
 ) : ProductRepository {
 
     override suspend fun getProducts(filters: ProductFilters): Result<Pair<List<Product>, Int>> =
@@ -78,6 +82,13 @@ class ProductRepositoryImpl @Inject constructor(
                 "total_stock" to (s.totalStock ?: 0),
                 "out_of_stock" to s.outOfStock,
             )
+        } else throw parseApiError(response.code(), response.errorBody())
+    }
+
+    override suspend fun uploadProductImage(id: Int, uri: Uri): Result<String> = runCatching {
+        val response = api.uploadProductImage(id, uri.toMultipart(context, fieldName = "image"))
+        if (response.isSuccessful) {
+            response.body()?.toDomain()?.imageUrl ?: error("El servidor no devolvió una URL de imagen")
         } else throw parseApiError(response.code(), response.errorBody())
     }
 }

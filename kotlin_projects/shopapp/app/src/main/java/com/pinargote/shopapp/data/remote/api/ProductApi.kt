@@ -1,5 +1,6 @@
 package com.pinargote.shopapp.data.remote.api
 
+import okhttp3.MultipartBody
 import com.pinargote.shopapp.data.remote.dto.*
 import retrofit2.Response
 import retrofit2.http.*
@@ -36,4 +37,12 @@ interface ProductApi {
 
     @GET("products/stats/")
     suspend fun getStats(): Response<ProductStatsDto>
+
+    /** Reemplaza la imagen del producto (solo staff). */
+    @Multipart
+    @PATCH("products/{id}/")
+    suspend fun uploadProductImage(
+        @Path("id") id: Int,
+        @Part image: MultipartBody.Part,
+    ): Response<ProductDto>
 }
