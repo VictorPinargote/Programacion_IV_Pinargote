@@ -1,0 +1,21 @@
+package com.pinargote.shopapp.presentation.components
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import com.pinargote.shopapp.R
+
+/** Nombre completo del estudiante; se reutiliza en las pantallas principales. */
+@Composable
+fun StudentBanner(modifier: Modifier = Modifier) {
+    Text(
+        text = stringResource(R.string.student_name),
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+        modifier = modifier,
+    )
+}
